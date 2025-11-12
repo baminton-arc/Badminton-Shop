@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badminton Shop</title>
+   <link rel="shortcut icon" href="Images/badminton.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style2.css">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+</head>
+<body>
+ 
+    <!-----------menu----------->
+   <nav>
+    <div class="logo">Badminton Shop</div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Products.html">Products</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contacts.html">Contacts</a></li>
+    </ul>
+    <!----------------LOG IN / SHOPPING CART--------->
+  <div class="btns">
+    <button class="btn" onclick="document.getElementById('id01').style.display='block'">Login</button>
+    <button class="btn cart-btn" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="cart-badge">0</span></button>
+  </div>
+  <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+   </nav>
+   
+   <script>
+   const menuToggle = document.getElementById('menuToggle');
+   const navLinks = document.getElementById('navLinks');
+   
+   menuToggle.addEventListener('click', function() {
+      navLinks.classList.toggle('active');
+   });
+   
+   // Close menu when a link is clicked
+   document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function() {
+         navLinks.classList.remove('active');
+      });
+   });
+   </script>
+
+   <div id="id01" class="modal">
+  
+  <form class="modal-content animate" action="/action_page.php" method="post">
+    
+    <div class="container">
+      <label for="uname"><b>Username</b></label>
+      <input type="text" placeholder="Enter Username" name="uname" required>
+
+      <label for="psw"><b>Password</b></label>
+      <input type="password" placeholder="Enter Password" name="psw" required>
+        
+      <button type="submit">Login</button>
+      <label>
+        <input type="checkbox" checked="checked" name="remember" > Remember me
+      </label>
+    </div>
+
+    <div class="container" style="background-color:#000000">
+      <button type="button" onclick="document.getElementById('id01').style.display='none'" class="cancelbtn">Cancel</button>
+      <span class="psw">Forgot <a href="#">password?</a></span>
+    </div>
+  </form>
+</div>
+
+<script>
+
+var modal = document.getElementById('id01');
+
+
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+<!--------FORMS--------->
+   
+<div class="form-container">
+    <h1>SEND US AN EMAIL</h1>
+    
+        <form class="contact-form">   
+
+        <input type="text" placeholder="Enter Name" />
+        <input type="email" placeholder="Enter Email" />
+        <textarea placeholder="Enter Message" rows="6"></textarea>
+
+        <div class="form-btn">
+        <button type="submit" class="btn primary">SEND</button>
+       </div>  
+    </form>
+   </div>
+<!---------footer--------->
+   <footer>
+     <div class="container">
+        <div class="footer-content">
+            <h3>Contact Us</h3>
+            <p>Email: BadmintonShop@gmail.com</p>
+            <p>Phone: 32328263</p> 
+            <p>Address: Doha, Qatar</p>
+        </div>
+        <div class="footer-content">
+            <h3>Quick Links</h3>
+            <ul class="list">
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="About.html">About Us</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Contacts.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-content">
+            <h3>Follow Us</h3>
+            <ul class="social-icons">
+            <li><a href=""><i class="fab fa-facebook"></i></a></li>
+            <li><a href=""><i class="fab fa-twitter"></i></a></li>
+            <li><a href=""><i class="fab fa-instagram"></i></a></li>
+            <li><a href=""><i class="fab fa-youtube"></i></a></li>
+            </ul> 
+        </div>
+     </div>
+     <div class="bottom-bar">
+        <p>&copy; 2025 your company . All rights reserved</p>
+     </div>
+   </footer>
+
+</body>
+</html>
